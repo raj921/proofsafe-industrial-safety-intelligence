@@ -1,0 +1,37 @@
+{
+  "name": "proofsafe-live-safety-case",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "npm run build:web && npm run build:api",
+    "build:web": "vite build",
+    "build:api": "rm -rf server-dist && tsc -p tsconfig.server.json",
+    "check": "tsc --noEmit -p tsconfig.server.json",
+    "test": "tsx --test src/risk-engine.test.js server/app.test.ts server/guidance.test.ts server/deepseek-safety-brief.test.ts",
+    "start": "NODE_ENV=production node server-dist/server/index.js",
+    "preview:web": "vite preview"
+  },
+  "dependencies": {
+    "@fastify/helmet": "^13.1.0",
+    "@fastify/rate-limit": "^11.1.0",
+    "@fastify/static": "^10.1.0",
+    "@gsap/react": "^2.1.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "fastify": "^5.10.0",
+    "gsap": "^3.15.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "vite": "^8.1.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "concurrently": "^9.2.4",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}

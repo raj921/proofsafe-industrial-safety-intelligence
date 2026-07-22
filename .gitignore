@@ -1,0 +1,10 @@
+node_modules/
+dist/
+server-dist/
+data/*.jsonl
+.env
+.env.*
+!.env.example
+.DS_Store
+tmp/
+outputs/*.inspect.ndjson

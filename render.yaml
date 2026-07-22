@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: proofsafe
+    runtime: docker
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PROOFSAFE_DATA_DIR
+        value: /app/data
+      - key: DEEPSEEK_API_KEY
+        sync: false
